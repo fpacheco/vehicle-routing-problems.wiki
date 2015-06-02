@@ -44,3 +44,6 @@ There are multiple potential ways to activate this behavior. Some are:
     * making sure all Vehicle related code honors the new flag
     * and to make sure the flag is honored by lower level code like Node that does the computations
 * Make it a compile time flag where it is always active or not.
+
+### Effort
+I do not currently have an estimate of the time needed to do this and it will vary depending on some of the design decisions mentioned above. It will impact a lot of classes and therefore require a lot of testing to make sure that things do not break.
