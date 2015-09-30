@@ -8,10 +8,10 @@ make
 ```
 Se crea la biblioteca de enlace dinámico.
 
-Instalar el paquete demiver de Ubuntu
+Instalar el paquete nemiver de Ubuntu
 ```bash
 cd tests
-demiver ./test001
+nemiver ./test001
 ```
 
 Listo.
