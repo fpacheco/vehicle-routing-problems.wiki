@@ -39,7 +39,7 @@ El esquema seria:
   * se determina el sentido para que el contenedor sea levantado por la derecha;
   * para ese sentido se agrega un punto anterior y otro posterior al PhantomNode.
 
-Excepciones: si los contenedores estan ubicados en el mismo se debe ser cuidadoso con la seleccion de los puntos anterior y posterior para evitar recorridos inadecuados.
+Excepciones: si los contenedores estan ubicados en el mismo eje se debe ser cuidadoso con la selección de los puntos anterior y posterior para evitar recorridos inadecuados.
 
 ```
 |                                           |
