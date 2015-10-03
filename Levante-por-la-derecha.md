@@ -21,7 +21,7 @@ Con es biblioteca se pueden crear programas de distintos tipo que resuelven el p
 
 _**Estado:**_ _realizado_.
 
-### Modificar vrptools para que acepte nuevos cambio
+### Modificar vrptools para que tome datos del plugin modificado
 A nivel de interface con OSRM es necesario:
 * agregar getOsrmNearest: obtiene -a partir de un punto pasado por el usuario- las coordenadas del punto sobre el eje, si la calle es de dos vias, y los id de los nodos de la calle (todo a nivel de OSRM, nada que ver con OSM); 
 * agregar getOsrmLocate: obtiene -a partir de un punto pasado por el usuario- las coordenadas del nodo físico (intersección de calles) mas cercano al punto de ingreso indicado por el usuario.
@@ -29,11 +29,28 @@ A nivel de interface con OSRM es necesario:
 _**Estado:**_ _realizado_.
 
 ### Considerar levante por la derecha
-A nivel de interface con OSRM es necesario:
-* agregar getOsrmNearest: obtiene -a partir de un punto pasado por el usuario- las coordenadas del punto sobre el eje, si la calle es de dos vias, y los id de los nodos de la calle (todo a nivel de OSRM, nada que ver con OSM); 
-* agregar getOsrmLocate: obtiene -a partir de un punto pasado por el usuario- las coordenadas del nodo físico (intersección de calles) mas cercano al punto de ingreso indicado por el usuario.
+El esquema seria:
 
-_**Estado:**_ _realizado_.
+1. el usuario pasa los datos de contenedores;
+2. se usa nearest para saber si alguno esta sobre calle de dos vias;
+3. para los contenedores en calles de dos vias: 
+  * se usa plugin locate de OSRM (el punto de entrada es el PhantomNode y no el contenedor) para determinar las coordenadas del nodo físico mas cercano;
+  * con ese nodo físico y el PhantomNode se determina la geometria parcial del eje;
+  * se determina el sentido para que el contenedor sea levantado por la derecha;
+  * para ese sentido se agrega un punto anterior y otro posterior al PhantomNode.
+
+Excepciones: si los contenedores estan ubicados en el mismo se debe ser cuidadoso con la seleccion de los puntos anterior y posterior para evitar recorridos inadecuados.
+
+```
+|                                           |
+|                                           |
+NI-------PNA---PNC---PNP--------------------NJ
+|               !                           |
+|               !                           | 
+                PC                          |
+                                            NK
+```
+_**Estado:**_ _50%_.
 
 
  
