@@ -51,7 +51,8 @@ NI=======PNA===PNC===PNP===================NJ
                                             NK
 
 
-== calle de dos vías 
+=== calle de dos vías
+|   otras calles  
 NI, NJ, NK = Nodos fisicos de la red de calles
 PC = Contenedor
 PNC = PhantomNode del PC
