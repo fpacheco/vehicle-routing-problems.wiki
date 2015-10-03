@@ -49,6 +49,13 @@ NI-------PNA---PNC---PNP--------------------NJ
 |               !                           | 
                 PC                          |
                                             NK
+
+
+NI, NJ, NK = Nodos fisicos de la red de calles
+PC = Contenedor
+PNC = PhantomNode del PC
+PNA = Punto adicional (anterior) para forzar levante por la derecha 
+PNP = Punto adicional (posterior) para forzar levante por la derecha??
 ```
 _**Estado:**_ _50%_.
 
