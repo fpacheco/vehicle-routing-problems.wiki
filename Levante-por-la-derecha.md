@@ -13,11 +13,27 @@ _**Estado:**_ _realizado_.
 ## A nivel de vrptools
 
 ### vrptools como biblioteca de enlace dinámico de GNU/Linux
-A solicitud del cliente, es necesario salirse del motor de base de datos. Lo mas sencillo es crear una biblioteca de enlace dinámico que resuelva el problema. Con es biblioteca se pueden crear programas de distintos tipo que resuelven el problema.
+A solicitud del cliente, es necesario salirse del motor de base de datos. Con ello, el motor de base de datos y la interfaces del usuario podrán estar en servidores distintos a los de donde esta OSRM y vrptools (que deben estar en el mismo servidor).  
+
+Lo mas sencillo es crear una biblioteca de enlace dinámico que resuelva el problema. 
+
+Con es biblioteca se pueden crear programas de distintos tipo que resuelven el problema.
 
 _**Estado:**_ _realizado_.
 
 ### Modificar vrptools para que acepte nuevos cambio
-A solicitud del cliente, es necesario salirse del motor de base de datos. Lo mas sencillo es crear una biblioteca de enlace dinámico que resuelva el problema.
+A nivel de interface con OSRM es necesario:
+* agregar getOsrmNearest: obtiene -a partir de un punto pasado por el usuario- las coordenadas del punto sobre el eje, si la calle es de dos vias, y los id de los nodos de la calle (todo a nivel de OSRM, nada que ver con OSM); 
+* agregar getOsrmLocate: obtiene -a partir de un punto pasado por el usuario- las coordenadas del nodo físico (intersección de calles) mas cercano al punto de ingreso indicado por el usuario.
+
+_**Estado:**_ _realizado_.
+
+### Considerar levante por la derecha
+A nivel de interface con OSRM es necesario:
+* agregar getOsrmNearest: obtiene -a partir de un punto pasado por el usuario- las coordenadas del punto sobre el eje, si la calle es de dos vias, y los id de los nodos de la calle (todo a nivel de OSRM, nada que ver con OSM); 
+* agregar getOsrmLocate: obtiene -a partir de un punto pasado por el usuario- las coordenadas del nodo físico (intersección de calles) mas cercano al punto de ingreso indicado por el usuario.
+
+_**Estado:**_ _realizado_.
+
 
  
