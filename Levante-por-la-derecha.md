@@ -44,13 +44,14 @@ Excepciones: si los contenedores estan ubicados en el mismo se debe ser cuidados
 ```
 |                                           |
 |                                           |
-NI-------PNA---PNC---PNP--------------------NJ
+NI=======PNA===PNC===PNP===================NJ
 |               !                           |
 |               !                           | 
                 PC                          |
                                             NK
 
 
+== calle de dos vías 
 NI, NJ, NK = Nodos fisicos de la red de calles
 PC = Contenedor
 PNC = PhantomNode del PC
