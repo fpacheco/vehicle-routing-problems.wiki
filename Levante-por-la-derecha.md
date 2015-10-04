@@ -62,4 +62,7 @@ PNP = Punto adicional (posterior) para forzar levante por la derecha??
 _**Estado:**_ _20%_.
 
 
+* en twnode.h (la clase Twnode en baseClasses, que extiende la clase Node) se definen los tipos de nodos. Agregar un tipo de nodo kPhantom?. Agregar si el nodo antes o despues? agregar el id del nodo físico real?;
+* en trashprob (que extiende la clase Prob_trash) se cargan realmente los nodos al problema. En ese momento encontrar la geometría del eje y los nodos phantom para resolver el problema de levante por la derecha;   
+ 
  
