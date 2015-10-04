@@ -1,8 +1,7 @@
 # Comentarios generales
 
 ## osrmclient.h, osrmclient.cpp (clase OsrmClient)
-Se define enlace estatico con la biblioteca OSRM, su inicializacion y todas las funciones Se definen elementos principales de los nodos UID, id, x, y, hint
-Se definen funciones básicas distancia a segmentos, distancias entre nodos, si un nodo esta a la derecha de un segmento.
+Se define enlace estático con la biblioteca OSRM, su inicializacion y métodos/funciones de consulta y retorno de información -originalmente viaroute- y luego locate y nearest. 
 
 ## node.h, node.cpp (clase Node)
 Se definen elementos principales de los nodos UID, id, x, y, hint
