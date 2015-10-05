@@ -22,13 +22,21 @@ No hereda. Las ideas vienen de [paper](http://www.ajol.info/index.php/orion/arti
 
 Aparecen tablas de tiempos y consultas 
 
+## trashnode (clase TWC -Time Windows Compatibility-)
+```
+#define Trashnode Tweval
+```
+Eso es todo.
+
 ## prob_trash.h, prob_trash.cpp  (clase Prob_Trash)
 Carga los datos de entrada (excepto la matriz de tiempo) desde archivos de tiempo.
 
 Luego pueden ser usados en la solución.
 
-## prob_trash.h, prob_trash.cpp  (clase Prob_Trash)
-Carga los datos de entrada (excepto la matriz de tiempo) desde archivos de tiempo.
+## trashprob.h, trashprob.cpp  (clase TrashProb)
+Carga los datos de entrada desde estructura de datos, inclusive la matriz de tiempo.
+
+
  
 
 
