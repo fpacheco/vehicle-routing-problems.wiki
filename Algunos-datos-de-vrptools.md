@@ -43,37 +43,27 @@ Hereda de Prob_Trash.
 
 Encuentra la solución del problema.
 
-## Borrador de Pseudocódigo según degug de ejecutable trash
+* ## Borrador de Pseudocódigo según degug de ejecutable trash
 
-Pide una única instancia de OSRM
-Si no hay ninguna la crea con servicio "viaroute"
-invariant() -basicOerations.cpp- realiza cálculos para comprobar que los tamaños de la subdivisión de nodos al combinarlos se siguen manteniendo:
-		void Basicoperations::invariant() {
-		#if 0
-		    if ((unassigned.size() + assigned.size()) != 109) {
-		    DLOG(INFO) << "assigned:" << assigned.size();
-		    assigned.dumpid();
-		    DLOG(INFO) << "unassigned" << unassigned.size();
-		    unassigned.dumpid();
-		    assert ((unassigned.size() + assigned.size()) == 109);
-		    }
-		#endif
-		    assert(pickups.size() == (unassigned.size() + problematic.size() + assigned.size()));
-		    assert(pickups == (unassigned + problematic + assigned));
-		    assert(!(unassigned * problematic).size());
-		    assert(!(unassigned * assigned).size());
-		    assert(!(problematic * assigned).size());
-		}
+* Pide una única instancia de OSRM
+* Si no hay ninguna la crea con servicio "viaroute"
+* invariant() -basicOerations.cpp- realiza cálculos para comprobar que los tamaños de la subdivisión de nodos al combinarlos se siguen manteniendo:
+ 		`void Basicoperations::invariant() {`
+ 		`#if 0`
+ 		    `if ((unassigned.size() + assigned.size()) != 109) {`
+ 		    `DLOG(INFO) << "assigned:" << assigned.size();`
+		    `assigned.dumpid();`
+		    `DLOG(INFO) << "unassigned" << unassigned.size();`
+		    `unassigned.dumpid();`
+		    `assert ((unassigned.size() + assigned.size()) == 109);`
+		    `}`
+		`#endif`
+ 		    `assert(pickups.size() == (unassigned.size() + problematic.size() + assigned.size()));`
+ 		    `assert(pickups == (unassigned + problematic + assigned));`
+ 		    `assert(!(unassigned * problematic).size());`
+ 		    `assert(!(unassigned * assigned).size());`
+ 		    `assert(!(problematic * assigned).size());`
+ 		`}`
 
-Comienza a asignar viajes hasta que estén todos asignados
-Pide un camión para comenzar
-
-
-En fleetOpt.cpp hace la optimización de la secuencia
-	Llama a Fleetopt::optimize() y ese a Fleetopt::extract_trips() 
-	En esta funcion llama varias veces a intraTripOptimizationNoOsrm(); quien llama a Trip::getNodesOnPath y este llama a twc->getNodesOnPath(path, dumpSite, nodes, nodesInOrder);
-
-
-
-
- 
+* Comienza a asignar viajes hasta que estén todos asignados
+* Pide un camión para comenzar
