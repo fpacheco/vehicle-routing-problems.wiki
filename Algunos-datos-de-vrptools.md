@@ -70,3 +70,64 @@ Encuentra la solución del problema.
 * En fleetOpt.cpp hace la optimización de la secuencia
 	Llama a Fleetopt::optimize() y ese a Fleetopt::extract_trips() 
 	En esta funcion llama varias veces a intraTripOptimizationNoOsrm(); quien llama a Trip::getNodesOnPath y este llama a twc->getNodesOnPath(path, dumpSite, nodes, nodesInOrder);
+
+## Intento de cambio según recomendado por Stephen
+
+Para mí en la línea 970 del archivo twc.h es donde hay que ver si está por la derecha.
+Ahí es donde entiendo maneja la geometría del segmento con los iteradores geometry.begin() y geometry.end().
+Intenté utilizar la función para ver si el nodo está a la derecha pero no sé de donde sacar bien el nodo comienzo y nodo fin de la geometría del segmento.
+Entiendo que en esta parte es donde se calcula si cada nodo pertenece(está cerca) del segmento.
+
+`  // tolerance to determine if a container is "on" the segment`
+  `// Node::positionAlongSegment() is doing Euclidean calcuations`
+  `// so this needs to be set in degrees or meters depending on the`
+  `// underlying projection that the node x,y values are in.`
+
+  `// Approximate meters in degrees longitude at equator`
+  `// 0.00009 degrees === 10 meters`
+  `// 0.00027 degrees === 30 meters`
+  `const double tol = 0.00014;`
+
+  `std::deque< Node >::iterator git = geometry.begin();`
+  `git++;    // we need pairs segment( (git-1), git )`
+  `while ( git != geometry.end() ) {`
+
+    `// container to hold nodes for this segment`
+    `std::deque< std::pair< double, unsigned int > > seg;`
+
+    `// loop through the nodes and see which are on this segment`
+    `for ( unsigned int i=0; i<streetNodes.size(); i++ ) {`
+      `double pos = streetNodes[i].positionAlongSegment( *(git-1), *git, tol );`
+      `double distToDump = streetNodes[i].distanceToSquared( dumpSite );`
+      `if ( pos > 0 ) {`
+        `// found one on the segment so save it so we can order them`
+        `std::pair< double, unsigned int > p( pos, i );`
+        `//  Node::isRightToSegment(const Node &lineBegin, const Node &lineEnd)`
+        `const Node lineBegin = *geometry.begin();`
+        `const Node lineEnd = *geometry.end();`
+        `/*#ifdef OSRMCLIENT`
+          `std::ostringstream strs;`
+          `strs << "Segmento: " << i << "Inicio: " << &lineBegin.x() << " Fin: " << lineEnd.y();`
+          `DLOG(INFO) << strs.str();`
+        `#endif*/`
+        `if(streetNodes[i].isRightToSegment(lineBegin, lineEnd))`
+        `{`
+
+            `#ifdef OSRMCLIENT`
+              `std::ostringstream strs;`
+              `strs << "Nodo dentro del path, está a la derecha:" << i << "StreetID: " << unassigned[i].streetId() << " x: " << unassigned[i].x() << " y: " << unassigned[i].y();`
+              `DLOG(INFO) << strs.str();`
+            `#endif`
+            `seg.push_back( p );`
+        `}`
+        `else`
+        `{`
+          `#ifdef OSRMCLIENT`
+            `std::ostringstream strs;`
+            `strs << "Nodo fuera del path, está a la izquierda:" << i << "StreetID: " << unassigned[i].streetId() << " x: " << unassigned[i].x() << " y: " << unassigned[i].y();`
+            `DLOG(INFO) << strs.str();`
+          `#endif`
+        `}`
+
+      `}`
+    `}`
