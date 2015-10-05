@@ -14,7 +14,13 @@ Demanda, apertura, cierre y calle en la que esta el nodo.
 
 ## tweval.h, tweval.cpp (clase Tweval)
 Hereda de Twnode.
+Se agregan elementos y datos relacionados con el path del vehiculo, nodos anteriores, tiempos, etc. 
+Aparece evaluateOsrm que es el primero en referencias a OSRM.
 
-Aparece evaluateOsrm que es el primero en referencias a OSR.
+## tweval.h, tweval.cpp (clase Tweval)
+Hereda de Twnode.
+Se agregan elementos y datos relacionados con el path del vehiculo, nodos anteriores, tiempos, etc. 
+
+
 
  
