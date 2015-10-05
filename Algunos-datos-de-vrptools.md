@@ -67,3 +67,6 @@ Encuentra la solución del problema.
 
 * Comienza a asignar viajes hasta que estén todos asignados
 * Pide un camión para comenzar
+* En fleetOpt.cpp hace la optimización de la secuencia
+* * 	Llama a Fleetopt::optimize() y ese a Fleetopt::extract_trips() 
+* * 	En esta funcion llama varias veces a intraTripOptimizationNoOsrm(); quien llama a Trip::getNodesOnPath y este llama a twc->getNodesOnPath(path, dumpSite, nodes, nodesInOrder);
