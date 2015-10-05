@@ -1,3 +1,5 @@
+[Documentacion de vrptools](http://imaptools.com:8080/docs/vrp2-doc/index.html)
+
 # Comentarios generales
 
 ## osrmclient.h, osrmclient.cpp (clase OsrmClient)
