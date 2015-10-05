@@ -36,6 +36,10 @@ Luego pueden ser usados en la solución.
 ## trashprob.h, trashprob.cpp  (clase TrashProb)
 Carga los datos de entrada desde estructura de datos, inclusive la matriz de tiempo.
 
+## solution.h, solution.cpp  (clase Solution)
+Hereda de Prob_Trash.
+
+Encuentra la solución del problema.
 
  
 
