@@ -17,9 +17,20 @@ Hereda de Twnode.
 Se agregan elementos y datos relacionados con el path del vehiculo, nodos anteriores, tiempos, etc. 
 Aparece evaluateOsrm que es el primero en referencias a OSRM.
 
-## tweval.h, tweval.cpp (clase Tweval)
-Hereda de Twnode.
-Se agregan elementos y datos relacionados con el path del vehiculo, nodos anteriores, tiempos, etc. 
+## twc.h (clase TWC -Time Windows Compatibility-)
+No hereda. Las ideas vienen de [paper](http://www.ajol.info/index.php/orion/article/viewFile/34244/6264). 
+
+Aparecen tablas de tiempos y consultas 
+
+## prob_trash.h, prob_trash.cpp  (clase Prob_Trash)
+Carga los datos de entrada (excepto la matriz de tiempo) desde archivos de tiempo.
+
+Luego pueden ser usados en la solución.
+
+## prob_trash.h, prob_trash.cpp  (clase Prob_Trash)
+Carga los datos de entrada (excepto la matriz de tiempo) desde archivos de tiempo.
+ 
+
 
 
 
