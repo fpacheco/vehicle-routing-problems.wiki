@@ -22,7 +22,7 @@ No hereda. Las ideas vienen de [paper](http://www.ajol.info/index.php/orion/arti
 
 Aparecen tablas de tiempos y consultas 
 
-## trashnode (clase TWC -Time Windows Compatibility-)
+## trashnode
 ```
 #define Trashnode Tweval
 ```
