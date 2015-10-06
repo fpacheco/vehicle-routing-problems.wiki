@@ -26,6 +26,26 @@ Las llamadas a _**getOsrmViaroute**_ (osrmclient) están todas aquí, por lo cua
 
 Aparecen tablas de tiempos y consultas 
 
+```c++
+void fill_times(const TwBucket<knode> nodesOnPath) const {
+```
+Usa _osrmi->getOsrmTimes(times)_ y por lo tanto agregar nodos fantasmas no es un problema.
+
+```c++
+void getNodesOnPath(
+   const TwBucket<knode> &truck,
+   const knode &dumpSite,
+   const TwBucket<knode> &unassigned,
+   TwBucket<knode> &orderedStreetNodes) const { 
+```
+
+```c++
+bool setTravelingTimesOfRoute(
+   const TwBucket<knode> &truck,
+   const knode &dumpSite) const {
+```
+_**Si se afectan y requieren mas trabajo**_.
+
 ## trashnode
 ```
 #define Trashnode Tweval
