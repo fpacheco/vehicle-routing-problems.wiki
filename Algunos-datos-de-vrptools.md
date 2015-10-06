@@ -29,7 +29,15 @@ Aparecen tablas de tiempos y consultas
 ```c++
 void fill_times(const TwBucket<knode> nodesOnPath) const {
 ```
-Usa _osrmi->getOsrmTimes(times)_ y por lo tanto agregar nodos fantasmas no es un problema.
+
+```c++
+bool setTravelingTimesInsertingOneNode(
+   const TwBucket<knode> &truck,
+   const knode &dumpSite,
+   const knode &node) const {
+```
+
+Usan _osrmi->getOsrmTimes(times)_ y por lo tanto agregar nodos fantasmas no es un problema.
 
 ```c++
 void getNodesOnPath(
