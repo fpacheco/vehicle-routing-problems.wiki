@@ -19,6 +19,16 @@ Hereda de Twnode.
 Se agregan elementos y datos relacionados con el path del vehiculo, nodos anteriores, tiempos, etc. 
 Aparece evaluateOsrm que es el primero en referencias a OSRM.
 
+## tripVehicle.cpp
+`Trip::getNodesInOrder()`
+Ésta función le da un orden a los nodos en cada path a evaluar. Para ésto llama a las siguientes funciones:
+`getNodesOnPath(path, dumpSite, nodes, nodesInOrder)`
+`Trip::bestInsertion(UINT n_ins, POS &ins_pos, double &i_delta)
+Esta 
+
+Primero llama a geNodesOnPath para encontrar los nodos que se encuentran a menos de una tolerancia(en nuestro caso también los que están a la derecha).
+Luego obtiene los que quedaron excluidos haciendo nodesOutPath = nodes - nodesOnPath y llama a bestInsertion para insertar los que quedaron fuera.
+
 ## twc.h (clase TWC -Time Windows Compatibility-)
 No hereda. Las ideas vienen de [paper](http://www.ajol.info/index.php/orion/article/viewFile/34244/6264). 
 
