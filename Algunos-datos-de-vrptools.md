@@ -73,7 +73,7 @@ Hereda de Prob_Trash.
 
 Encuentra la solución del problema.
 
-* ## Borrador de Pseudocódigo según degug de ejecutable trash
+## Borrador de Pseudocódigo según debug de ejecutable trash
 
 * Pide una única instancia de OSRM
 * Si no hay ninguna la crea con servicio "viaroute"
