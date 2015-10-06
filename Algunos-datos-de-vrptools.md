@@ -22,6 +22,8 @@ Aparece evaluateOsrm que es el primero en referencias a OSRM.
 ## twc.h (clase TWC -Time Windows Compatibility-)
 No hereda. Las ideas vienen de [paper](http://www.ajol.info/index.php/orion/article/viewFile/34244/6264). 
 
+Las llamadas a _**getOsrmViaroute**_ (osrmclient) están todas aquí, por lo cual _cambiando el código de este archivo cambiaría el funcionamiento de todo el programa_. En particular esa función aparece cuatros veces en esa clase.
+
 Aparecen tablas de tiempos y consultas 
 
 ## trashnode
