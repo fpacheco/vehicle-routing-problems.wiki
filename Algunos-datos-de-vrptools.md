@@ -20,12 +20,14 @@ Se agregan elementos y datos relacionados con el path del vehiculo, nodos anteri
 Aparece evaluateOsrm que es el primero en referencias a OSRM.
 
 ## tripVehicle.cpp
-`Trip::getNodesInOrder()`
+```c++
+Trip::getNodesInOrder()`
+```
 Ésta función le da un orden a los nodos en cada path a evaluar. Para ésto llama a las siguientes funciones:
-`getNodesOnPath(path, dumpSite, nodes, nodesInOrder)`
-`Trip::bestInsertion(UINT n_ins, POS &ins_pos, double &i_delta)
-Esta 
-
+```c++
+getNodesOnPath(path, dumpSite, nodes, nodesInOrder)`
+Trip::bestInsertion(UINT n_ins, POS &ins_pos, double &i_delta)
+```
 Primero llama a geNodesOnPath para encontrar los nodos que se encuentran a menos de una tolerancia(en nuestro caso también los que están a la derecha).
 Luego obtiene los que quedaron excluidos haciendo nodesOutPath = nodes - nodesOnPath y llama a bestInsertion para insertar los que quedaron fuera.
 
@@ -88,6 +90,7 @@ Encuentra la solución del problema.
 * Pide una única instancia de OSRM
 * Si no hay ninguna la crea con servicio "viaroute"
 * invariant() -basicOerations.cpp- realiza cálculos para comprobar que los tamaños de la subdivisión de nodos al combinarlos se siguen manteniendo:
+```c++
  		`void Basicoperations::invariant() {`
  		`#if 0`
  		    `if ((unassigned.size() + assigned.size()) != 109) {`
@@ -104,7 +107,7 @@ Encuentra la solución del problema.
  		    `assert(!(unassigned * assigned).size());`
  		    `assert(!(problematic * assigned).size());`
  		`}`
-
+```
 * Comienza a asignar viajes hasta que estén todos asignados
 * Pide un camión para comenzar
 * En fleetOpt.cpp hace la optimización de la secuencia
@@ -117,7 +120,7 @@ Para mí en la línea 970 del archivo twc.h es donde hay que ver si está por la
 Ahí es donde entiendo maneja la geometría del segmento con los iteradores geometry.begin() y geometry.end().
 Intenté utilizar la función para ver si el nodo está a la derecha pero no sé de donde sacar bien el nodo comienzo y nodo fin de la geometría del segmento.
 Entiendo que en esta parte es donde se calcula si cada nodo pertenece(está cerca) del segmento.
-
+```c++
 `  // tolerance to determine if a container is "on" the segment`
   `// Node::positionAlongSegment() is doing Euclidean calcuations`
   `// so this needs to be set in degrees or meters depending on the`
@@ -155,19 +158,5 @@ Entiendo que en esta parte es donde se calcula si cada nodo pertenece(está cerc
 
             `#ifdef OSRMCLIENT`
               `std::ostringstream strs;`
-              `strs << "Nodo dentro del path, está a la derecha:" << i << "StreetID: " << unassigned[i].streetId() << " x: " << unassigned[i].x() << " y: " << unassigned[i].y();`
-              `DLOG(INFO) << strs.str();`
-            `#endif`
-            `seg.push_back( p );`
-        `}`
-        `else`
-        `{`
-          `#ifdef OSRMCLIENT`
-            `std::ostringstream strs;`
-            `strs << "Nodo fuera del path, está a la izquierda:" << i << "StreetID: " << unassigned[i].streetId() << " x: " << unassigned[i].x() << " y: " << unassigned[i].y();`
-            `DLOG(INFO) << strs.str();`
-          `#endif`
-        `}`
-
-      `}`
-    `}`
+              `strs << "Nod
+```
