@@ -21,11 +21,11 @@ Aparece evaluateOsrm que es el primero en referencias a OSRM.
 
 ## tripVehicle.cpp
 ```c++
-Trip::getNodesInOrder()`
+Trip::getNodesInOrder()
 ```
 Ésta función le da un orden a los nodos en cada path a evaluar. Para ésto llama a las siguientes funciones:
 ```c++
-getNodesOnPath(path, dumpSite, nodes, nodesInOrder)`
+getNodesOnPath(path, dumpSite, nodes, nodesInOrder)
 Trip::bestInsertion(UINT n_ins, POS &ins_pos, double &i_delta)
 ```
 Primero llama a geNodesOnPath para encontrar los nodos que se encuentran a menos de una tolerancia(en nuestro caso también los que están a la derecha).
