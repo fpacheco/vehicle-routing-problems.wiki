@@ -91,22 +91,22 @@ Encuentra la solución del problema.
 * Si no hay ninguna la crea con servicio "viaroute"
 * invariant() -basicOerations.cpp- realiza cálculos para comprobar que los tamaños de la subdivisión de nodos al combinarlos se siguen manteniendo:
 ```c++
- 		`void Basicoperations::invariant() {`
- 		`#if 0`
- 		    `if ((unassigned.size() + assigned.size()) != 109) {`
- 		    `DLOG(INFO) << "assigned:" << assigned.size();`
-		    `assigned.dumpid();`
-		    `DLOG(INFO) << "unassigned" << unassigned.size();`
-		    `unassigned.dumpid();`
-		    `assert ((unassigned.size() + assigned.size()) == 109);`
-		    `}`
-		`#endif`
- 		    `assert(pickups.size() == (unassigned.size() + problematic.size() + assigned.size()));`
- 		    `assert(pickups == (unassigned + problematic + assigned));`
- 		    `assert(!(unassigned * problematic).size());`
- 		    `assert(!(unassigned * assigned).size());`
- 		    `assert(!(problematic * assigned).size());`
- 		`}`
+ 		 void Basicoperations::invariant() { 
+ 		 #if 0 
+ 		     if ((unassigned.size() + assigned.size()) != 109) { 
+ 		     DLOG(INFO) << "assigned:" << assigned.size(); 
+		     assigned.dumpid(); 
+		     DLOG(INFO) << "unassigned" << unassigned.size(); 
+		     unassigned.dumpid(); 
+		     assert ((unassigned.size() + assigned.size()) == 109); 
+		     } 
+		 #endif 
+ 		     assert(pickups.size() == (unassigned.size() + problematic.size() + assigned.size())); 
+ 		     assert(pickups == (unassigned + problematic + assigned)); 
+ 		     assert(!(unassigned * problematic).size()); 
+ 		     assert(!(unassigned * assigned).size()); 
+ 		     assert(!(problematic * assigned).size()); 
+ 		 } 
 ```
 * Comienza a asignar viajes hasta que estén todos asignados
 * Pide un camión para comenzar
@@ -121,42 +121,42 @@ Ahí es donde entiendo maneja la geometría del segmento con los iteradores geom
 Intenté utilizar la función para ver si el nodo está a la derecha pero no sé de donde sacar bien el nodo comienzo y nodo fin de la geometría del segmento.
 Entiendo que en esta parte es donde se calcula si cada nodo pertenece(está cerca) del segmento.
 ```c++
-`  // tolerance to determine if a container is "on" the segment`
-  `// Node::positionAlongSegment() is doing Euclidean calcuations`
-  `// so this needs to be set in degrees or meters depending on the`
-  `// underlying projection that the node x,y values are in.`
+   // tolerance to determine if a container is "on" the segment 
+   // Node::positionAlongSegment() is doing Euclidean calcuations 
+   // so this needs to be set in degrees or meters depending on the 
+   // underlying projection that the node x,y values are in. 
 
-  `// Approximate meters in degrees longitude at equator`
-  `// 0.00009 degrees === 10 meters`
-  `// 0.00027 degrees === 30 meters`
-  `const double tol = 0.00014;`
+   // Approximate meters in degrees longitude at equator 
+   // 0.00009 degrees === 10 meters 
+   // 0.00027 degrees === 30 meters 
+   const double tol = 0.00014; 
 
-  `std::deque< Node >::iterator git = geometry.begin();`
-  `git++;    // we need pairs segment( (git-1), git )`
-  `while ( git != geometry.end() ) {`
+   std::deque< Node >::iterator git = geometry.begin(); 
+   git++;    // we need pairs segment( (git-1), git ) 
+   while ( git != geometry.end() ) { 
 
-    `// container to hold nodes for this segment`
-    `std::deque< std::pair< double, unsigned int > > seg;`
+     // container to hold nodes for this segment 
+     std::deque< std::pair< double, unsigned int > > seg; 
 
-    `// loop through the nodes and see which are on this segment`
-    `for ( unsigned int i=0; i<streetNodes.size(); i++ ) {`
-      `double pos = streetNodes[i].positionAlongSegment( *(git-1), *git, tol );`
-      `double distToDump = streetNodes[i].distanceToSquared( dumpSite );`
-      `if ( pos > 0 ) {`
-        `// found one on the segment so save it so we can order them`
-        `std::pair< double, unsigned int > p( pos, i );`
-        `//  Node::isRightToSegment(const Node &lineBegin, const Node &lineEnd)`
-        `const Node lineBegin = *geometry.begin();`
-        `const Node lineEnd = *geometry.end();`
-        `/*#ifdef OSRMCLIENT`
-          `std::ostringstream strs;`
-          `strs << "Segmento: " << i << "Inicio: " << &lineBegin.x() << " Fin: " << lineEnd.y();`
-          `DLOG(INFO) << strs.str();`
-        `#endif*/`
-        `if(streetNodes[i].isRightToSegment(lineBegin, lineEnd))`
-        `{`
+     // loop through the nodes and see which are on this segment 
+     for ( unsigned int i=0; i<streetNodes.size(); i++ ) { 
+       double pos = streetNodes[i].positionAlongSegment( *(git-1), *git, tol ); 
+       double distToDump = streetNodes[i].distanceToSquared( dumpSite ); 
+       if ( pos > 0 ) { 
+         // found one on the segment so save it so we can order them 
+         std::pair< double, unsigned int > p( pos, i ); 
+         //  Node::isRightToSegment(const Node &lineBegin, const Node &lineEnd) 
+         const Node lineBegin = *geometry.begin(); 
+         const Node lineEnd = *geometry.end(); 
+         /*#ifdef OSRMCLIENT 
+           std::ostringstream strs; 
+           strs << "Segmento: " << i << "Inicio: " << &lineBegin.x() << " Fin: " << lineEnd.y(); 
+           DLOG(INFO) << strs.str(); 
+         #endif*/ 
+         if(streetNodes[i].isRightToSegment(lineBegin, lineEnd)) 
+         { 
 
-            `#ifdef OSRMCLIENT`
-              `std::ostringstream strs;`
-              `strs << "Nod
+             #ifdef OSRMCLIENT 
+               std::ostringstream strs; 
+               strs << "Nod
 ```
