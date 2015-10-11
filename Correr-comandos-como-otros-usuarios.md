@@ -7,3 +7,7 @@ user1 ALL=(user2) NOPASSWD: /home/user2/bin/test.sh
 ``
 
 The command paths must be absolute! Then call sudo -u user2 /home/user2/bin/test.sh from a user1 shell. Done.
+
+# Aplicación?
+El usuario de la aplicacion web puede levantar escenarios corriendo como usuarios -> N usurios = N escenarios (N osrm-datastore) = N procesos distintos.
+ 
